@@ -1,0 +1,801 @@
+text,intent
+What is in front of me?,SCENE_DESCRIPTION
+Describe the room around me,SCENE_DESCRIPTION
+What does the room look like?,SCENE_DESCRIPTION
+Can you give me a visual overview of my surroundings?,SCENE_DESCRIPTION
+Tell me what is on the table in front of me,SCENE_DESCRIPTION
+Describe what is visible right now,SCENE_DESCRIPTION
+What objects are around me?,SCENE_DESCRIPTION
+Give me a description of this room,SCENE_DESCRIPTION
+What am I looking at?,SCENE_DESCRIPTION
+Describe the scene,SCENE_DESCRIPTION
+What is visible on the desk?,SCENE_DESCRIPTION
+Can you tell me what's in front of the camera?,SCENE_DESCRIPTION
+What is in my immediate surroundings?,SCENE_DESCRIPTION
+Give me a summary of what you see,SCENE_DESCRIPTION
+Describe the visual layout of this area,SCENE_DESCRIPTION
+What is around the living room table?,SCENE_DESCRIPTION
+Describe the space in front of me,SCENE_DESCRIPTION
+What is in my view?,SCENE_DESCRIPTION
+Give me an overview of the room layout,SCENE_DESCRIPTION
+What is currently visible?,SCENE_DESCRIPTION
+Can you describe the environment?,SCENE_DESCRIPTION
+What's in front of me right now?,SCENE_DESCRIPTION
+Describe the tabletop objects,SCENE_DESCRIPTION
+Give me a room visual breakdown,SCENE_DESCRIPTION
+Tell me what's visible here,SCENE_DESCRIPTION
+Explain what you see in front of the lens,SCENE_DESCRIPTION
+What items are sitting on the counter?,SCENE_DESCRIPTION
+Describe the kitchen scene around me,SCENE_DESCRIPTION
+Give me a quick overview of the room,SCENE_DESCRIPTION
+What is spread out on the study table?,SCENE_DESCRIPTION
+Paint a picture of what is ahead of me,SCENE_DESCRIPTION
+Scan the room and describe what is there,SCENE_DESCRIPTION
+Tell me about the objects in this room,SCENE_DESCRIPTION
+What is on the sofa right now?,SCENE_DESCRIPTION
+Summarize my surroundings please,SCENE_DESCRIPTION
+Describe everything currently in camera view,SCENE_DESCRIPTION
+What can you see around this corner?,SCENE_DESCRIPTION
+Give me a general view of the bedroom,SCENE_DESCRIPTION
+Describe what is sitting on the shelf,SCENE_DESCRIPTION
+Tell me what the camera sees right now,SCENE_DESCRIPTION
+What is laid out in front of me?,SCENE_DESCRIPTION
+Give a visual summary of this workspace,SCENE_DESCRIPTION
+Describe the area near the window,SCENE_DESCRIPTION
+What does my desk look like right now?,SCENE_DESCRIPTION
+Look around and tell me what is here,SCENE_DESCRIPTION
+Is there a water bottle on the table?,OBJECT_IDENTIFICATION
+Where is my smartphone?,OBJECT_IDENTIFICATION
+Can you find my coffee mug?,OBJECT_IDENTIFICATION
+How many chairs are around the table?,OBJECT_IDENTIFICATION
+Is there a pair of glasses on the desk?,OBJECT_IDENTIFICATION
+Do you see my keys anywhere?,OBJECT_IDENTIFICATION
+Locate the remote control,OBJECT_IDENTIFICATION
+Is there a laptop in front of me?,OBJECT_IDENTIFICATION
+Can you see a pen on the counter?,OBJECT_IDENTIFICATION
+How many books are on the shelf?,OBJECT_IDENTIFICATION
+Where is the water cup?,OBJECT_IDENTIFICATION
+Is there a chair in front of me?,OBJECT_IDENTIFICATION
+Find my phone,OBJECT_IDENTIFICATION
+Is there a pillow on the couch?,OBJECT_IDENTIFICATION
+Can you spot my spectacles?,OBJECT_IDENTIFICATION
+Are there any bottles on the table?,OBJECT_IDENTIFICATION
+Where is the blue mug?,OBJECT_IDENTIFICATION
+Do you see a handbag nearby?,OBJECT_IDENTIFICATION
+How many plates are on the table?,OBJECT_IDENTIFICATION
+Can you see a trash can around?,OBJECT_IDENTIFICATION
+Where did I leave my earphones?,OBJECT_IDENTIFICATION
+Is there a notebook on the table?,OBJECT_IDENTIFICATION
+Point out where the door handle is,OBJECT_IDENTIFICATION
+Find the TV remote,OBJECT_IDENTIFICATION
+Are there any cups on the counter?,OBJECT_IDENTIFICATION
+Can you spot a backpack in front of me?,OBJECT_IDENTIFICATION
+Is there a keyboard on the desk?,OBJECT_IDENTIFICATION
+Tell me which side the bottle is on,OBJECT_IDENTIFICATION
+Where is the spoon on the table?,OBJECT_IDENTIFICATION
+Do you see a computer mouse nearby?,OBJECT_IDENTIFICATION
+Identify the object directly ahead,OBJECT_IDENTIFICATION
+Is there a clock on the wall?,OBJECT_IDENTIFICATION
+Locate my umbrella near the door,OBJECT_IDENTIFICATION
+How many bottles are on the shelf?,OBJECT_IDENTIFICATION
+Can you see a bowl on the counter?,OBJECT_IDENTIFICATION
+Is that a coffee cup on the right?,OBJECT_IDENTIFICATION
+Point out the nearest chair to me,OBJECT_IDENTIFICATION
+Spot my wallet on the desk,OBJECT_IDENTIFICATION
+Is there a scissors on the table?,OBJECT_IDENTIFICATION
+Where is the black bag?,OBJECT_IDENTIFICATION
+Can you identify what I am holding?,OBJECT_IDENTIFICATION
+Tell me if there is a vase ahead,OBJECT_IDENTIFICATION
+Find the fork beside the plate,OBJECT_IDENTIFICATION
+Is there a microwave on the counter?,OBJECT_IDENTIFICATION
+Spot any shoes near the doorway,OBJECT_IDENTIFICATION
+Read this paper out loud,DOCUMENT_READING
+Please read the printed text on this letter,DOCUMENT_READING
+What does this document say?,DOCUMENT_READING
+Scan and read the headline on this document,DOCUMENT_READING
+Can you read this official notice for me?,DOCUMENT_READING
+Read the text on this page,DOCUMENT_READING
+Extract and speak the text from this letter,DOCUMENT_READING
+What is written on this paper?,DOCUMENT_READING
+Read this printed sheet,DOCUMENT_READING
+Please read out this page content,DOCUMENT_READING
+Scan the document in front of me,DOCUMENT_READING
+Read the paragraphs on this document,DOCUMENT_READING
+What does this printed note say?,DOCUMENT_READING
+Read the text from top to bottom,DOCUMENT_READING
+Please voice the text on this sheet,DOCUMENT_READING
+Read this form for me,DOCUMENT_READING
+What is typed on this paper?,DOCUMENT_READING
+Read the header on this document,DOCUMENT_READING
+Can you read out this pamphlet?,DOCUMENT_READING
+Scan this document text,DOCUMENT_READING
+Read the printed instructions on this page,DOCUMENT_READING
+What does the letter state?,DOCUMENT_READING
+Read out the full text on this card,DOCUMENT_READING
+Please read this flyer out loud,DOCUMENT_READING
+Read the main content of this document,DOCUMENT_READING
+Read the words on this envelope,DOCUMENT_READING
+What is printed on this poster?,DOCUMENT_READING
+Scan this page and speak the text,DOCUMENT_READING
+Read this handwritten or printed note,DOCUMENT_READING
+Tell me what this brochure says,DOCUMENT_READING
+Read the notice pinned to the board,DOCUMENT_READING
+What text is visible on this book page?,DOCUMENT_READING
+Read this instruction manual page,DOCUMENT_READING
+Speak the words printed on this card,DOCUMENT_READING
+Read the text on this mail envelope,DOCUMENT_READING
+What does this paper sign say?,DOCUMENT_READING
+Scan and voice this printed sheet,DOCUMENT_READING
+Read the title and body of this page,DOCUMENT_READING
+Tell me what is written in this letter,DOCUMENT_READING
+Read the printed certificate aloud,DOCUMENT_READING
+Can you read this newspaper column?,DOCUMENT_READING
+Read this warranty card for me,DOCUMENT_READING
+What is printed at the top of this page?,DOCUMENT_READING
+Read the text inside this folder,DOCUMENT_READING
+Please read this document page aloud,DOCUMENT_READING
+Read the medicine name on this bottle,MEDICINE_READING
+What is the dosage on this prescription box?,MEDICINE_READING
+Read the label on my eye drops bottle,MEDICINE_READING
+Can you read the pill instructions for me?,MEDICINE_READING
+What medicine is this strip?,MEDICINE_READING
+Read the active ingredients on this tablet box,MEDICINE_READING
+What is the strength of this medication?,MEDICINE_READING
+Read the doctor's directions on this medicine container,MEDICINE_READING
+Identify this prescription bottle,MEDICINE_READING
+Read the medicine dosage label,MEDICINE_READING
+What syrup bottle is this?,MEDICINE_READING
+Read the warning label on this medicine box,MEDICINE_READING
+What is the name of these pills?,MEDICINE_READING
+Read the tablet count and dosage,MEDICINE_READING
+Can you read my insulin pen label?,MEDICINE_READING
+What medicine is printed on this pack?,MEDICINE_READING
+Read the prescription label,MEDICINE_READING
+Tell me what medication this is,MEDICINE_READING
+Read the dosage instructions on this ointment,MEDICINE_READING
+What medicine strip am I holding?,MEDICINE_READING
+Read the daily dosage for this pill,MEDICINE_READING
+What does this pharmacy label say?,MEDICINE_READING
+Identify the tablet box text,MEDICINE_READING
+Read the drug name on this package,MEDICINE_READING
+Is this Paracetamol or Ibuprofen?,MEDICINE_READING
+Read the milligrams on this pill bottle,MEDICINE_READING
+What are the side effects on this medicine pack?,MEDICINE_READING
+Identify these vitamin tablets for me,MEDICINE_READING
+Read my cough syrup label,MEDICINE_READING
+How many capsules should I take daily?,MEDICINE_READING
+Read the pharmacy instructions on this medication,MEDICINE_READING
+What painkiller is this tablet strip?,MEDICINE_READING
+Read the antibiotic label on this bottle,MEDICINE_READING
+Is this aspirin or paracetamol?,MEDICINE_READING
+Read the prescription dosage for these pills,MEDICINE_READING
+What ear drops bottle is in my hand?,MEDICINE_READING
+Read the drug warning on this medication box,MEDICINE_READING
+Check the strength of these capsules,MEDICINE_READING
+Read this blister pack medicine name,MEDICINE_READING
+What inhaler medication is this?,MEDICINE_READING
+Read the dosage directions for this syrup,MEDICINE_READING
+Tell me the name of this medicine bottle,MEDICINE_READING
+Read the medical label on this tube,MEDICINE_READING
+Identify this prescription medication pack,MEDICINE_READING
+Read how often to take these tablets,MEDICINE_READING
+What are the ingredients in this cereal packet?,FOOD_LABEL_READING
+Read the nutritional information on this food box,FOOD_LABEL_READING
+Does this package contain peanuts or gluten?,FOOD_LABEL_READING
+Read the allergen warning on this snack,FOOD_LABEL_READING
+What food item is this container?,FOOD_LABEL_READING
+Read the calories and sugar on this drink bottle,FOOD_LABEL_READING
+What is the net weight on this food label?,FOOD_LABEL_READING
+Read the ingredients list on this soup can,FOOD_LABEL_READING
+Check if this food box has dairy,FOOD_LABEL_READING
+Read the label on this juice carton,FOOD_LABEL_READING
+What flavor is this potato chip bag?,FOOD_LABEL_READING
+Read the nutrition facts panel,FOOD_LABEL_READING
+Are there any allergens listed on this box?,FOOD_LABEL_READING
+Read the food product label for me,FOOD_LABEL_READING
+What food brand is printed here?,FOOD_LABEL_READING
+Read the serving size on this packet,FOOD_LABEL_READING
+Does this snack container have soy?,FOOD_LABEL_READING
+Read the ingredients on this biscuit packet,FOOD_LABEL_READING
+What is written on this spice jar label?,FOOD_LABEL_READING
+Read the canned food label,FOOD_LABEL_READING
+Check the allergen statement on this product,FOOD_LABEL_READING
+Read the protein and fat content,FOOD_LABEL_READING
+What food package am I holding?,FOOD_LABEL_READING
+Read the dietary warning on this box,FOOD_LABEL_READING
+What kind of cereal is this?,FOOD_LABEL_READING
+Check if this snack has nuts or milk,FOOD_LABEL_READING
+Read the nutrition label on this yogurt cup,FOOD_LABEL_READING
+What are the calories per serving on this food pack?,FOOD_LABEL_READING
+Read the dietary fiber and carbs on this snack,FOOD_LABEL_READING
+Does this food label list wheat allergens?,FOOD_LABEL_READING
+Read the front label of this pasta box,FOOD_LABEL_READING
+Tell me the food ingredients on this jar,FOOD_LABEL_READING
+Read the sodium content on this soup label,FOOD_LABEL_READING
+What flavor of tea is on this carton?,FOOD_LABEL_READING
+Check if this biscuit box is gluten free,FOOD_LABEL_READING
+Read the food allergy warning on this bag,FOOD_LABEL_READING
+What nutrition details are on this milk carton?,FOOD_LABEL_READING
+Read the cooking instructions on this food packet,FOOD_LABEL_READING
+Is there sugar added in this juice label?,FOOD_LABEL_READING
+Read the snack packet nutrition info,FOOD_LABEL_READING
+What sauce bottle label is this?,FOOD_LABEL_READING
+Read the ingredients on this bread bag,FOOD_LABEL_READING
+Check the nutrition facts on this cereal box,FOOD_LABEL_READING
+Does this food container have egg or dairy?,FOOD_LABEL_READING
+Read the dietary info on this grocery pack,FOOD_LABEL_READING
+What is the total amount on this receipt?,BILL_READING
+Read the bill total for me,BILL_READING
+Who is the store vendor on this receipt?,BILL_READING
+Read the due date on this utility invoice,BILL_READING
+How much did I spend according to this bill?,BILL_READING
+Read the list of items on this grocery receipt,BILL_READING
+What is the final bill payment amount?,BILL_READING
+Read the tax amount on this receipt,BILL_READING
+Which shop issued this receipt?,BILL_READING
+Read the total price at the bottom of this bill,BILL_READING
+What is the invoice total cost?,BILL_READING
+Read the store name and purchase date,BILL_READING
+How much is owed on this bill?,BILL_READING
+Read the payment total on this cash receipt,BILL_READING
+What date was this receipt printed?,BILL_READING
+Read the electricity bill payment amount,BILL_READING
+Who sent this invoice bill?,BILL_READING
+Read the itemized price list on this bill,BILL_READING
+What is the subtotal on this receipt?,BILL_READING
+Read the transaction total on this paper slip,BILL_READING
+What is the grand total on this bill?,BILL_READING
+Read the merchant name on this slip,BILL_READING
+How much was charged on this receipt?,BILL_READING
+Read the restaurant bill total,BILL_READING
+What is the balance due on this statement?,BILL_READING
+Read the merchant and total on this receipt,BILL_READING
+How much tax did I pay on this bill?,BILL_READING
+Read the store receipt total price,BILL_READING
+What is the water bill amount due?,BILL_READING
+Scan this receipt and tell me the total,BILL_READING
+Read the vendor name on this invoice,BILL_READING
+How much change was given on this receipt?,BILL_READING
+Read the itemized charges on this receipt,BILL_READING
+What is the total cost on this shopping slip?,BILL_READING
+Read the credit card receipt amount,BILL_READING
+Who is the merchant on this purchase slip?,BILL_READING
+Read the internet bill total due,BILL_READING
+What was the discount on this grocery bill?,BILL_READING
+Read the purchase amount on this receipt,BILL_READING
+Check the invoice number and amount due,BILL_READING
+Read the store checkout receipt for me,BILL_READING
+How much is the final charge on this bill?,BILL_READING
+Read the phone bill payment summary,BILL_READING
+What store is printed at the top of this receipt?,BILL_READING
+Tell me the grand total on this invoice,BILL_READING
+Remember this object as my office keys,MEMORY_STORE
+Save this visual image as my work desk,MEMORY_STORE
+Remember that my medicine box is on the nightstand,MEMORY_STORE
+Store this item in visual memory as my wallet,MEMORY_STORE
+Remember this spot as my reading glasses location,MEMORY_STORE
+Save this key ring in memory,MEMORY_STORE
+Remember where I placed my phone right now,MEMORY_STORE
+Store this as my blue water bottle,MEMORY_STORE
+Save this tabletop object in memory,MEMORY_STORE
+Remember that I kept my pill bottle on the kitchen counter,MEMORY_STORE
+Store this visual feature for my house keys,MEMORY_STORE
+Remember this pair of glasses as my main spectacles,MEMORY_STORE
+Save this item as my leather wallet,MEMORY_STORE
+Remember that my walking cane is leaning against the armchair,MEMORY_STORE
+Store this location for my charger,MEMORY_STORE
+Remember this object as my daily inhaler,MEMORY_STORE
+Save my coffee tumbler in visual memory,MEMORY_STORE
+Remember this as my study desk arrangement,MEMORY_STORE
+Store this item as my prescription bottle,MEMORY_STORE
+Save this key as my master house key,MEMORY_STORE
+Remember where my laptop bag is placed,MEMORY_STORE
+Store this object in my personal memory database,MEMORY_STORE
+Remember that my watch is on the side table,MEMORY_STORE
+Save this as my office key set,MEMORY_STORE
+Remember this item in memory,MEMORY_STORE
+Remember this,MEMORY_STORE
+Save this item,MEMORY_STORE
+Remember where I kept my wallet,MEMORY_STORE
+Remember that my keys are on the shelf,MEMORY_STORE
+Save the location of my spectacles,MEMORY_STORE
+Remember my backpack is near the sofa,MEMORY_STORE
+Store this item location for me,MEMORY_STORE
+Remember that I put my charger on the desk,MEMORY_STORE
+Save this object in memory right now,MEMORY_STORE
+Remember where I left my sunglasses,MEMORY_STORE
+Keep in memory that my passport is in the drawer,MEMORY_STORE
+Remember my water bottle is on the dining table,MEMORY_STORE
+Save this spot for my TV remote,MEMORY_STORE
+Remember that my headphones are on the bed,MEMORY_STORE
+Store my house keys location in memory,MEMORY_STORE
+Remember this bottle as my medicine container,MEMORY_STORE
+Save where my walking stick is kept,MEMORY_STORE
+Remember my wallet is in my jacket pocket,MEMORY_STORE
+Remember this item for later,MEMORY_STORE
+Save this object so I can find it later,MEMORY_STORE
+Where did I keep my office keys?,MEMORY_RETRIEVE
+Where were my glasses last seen?,MEMORY_RETRIEVE
+Find the last saved location of my wallet,MEMORY_RETRIEVE
+Where did I place my water bottle?,MEMORY_RETRIEVE
+Have you seen my phone in visual memory?,MEMORY_RETRIEVE
+Recall where my medicine box was stored,MEMORY_RETRIEVE
+Where did I put my walking stick?,MEMORY_RETRIEVE
+What table did I leave my keys on?,MEMORY_RETRIEVE
+Retrieve the location of my reading spectacles,MEMORY_RETRIEVE
+Where did I leave my house key ring?,MEMORY_RETRIEVE
+Find my inhaler location from memory,MEMORY_RETRIEVE
+Where was my charger stored?,MEMORY_RETRIEVE
+Where did I put my wrist watch?,MEMORY_RETRIEVE
+What was the last place you saw my coffee tumbler?,MEMORY_RETRIEVE
+Retrieve where my pill bottle is,MEMORY_RETRIEVE
+Where did I store my laptop bag?,MEMORY_RETRIEVE
+Find my work keys in memory,MEMORY_RETRIEVE
+Where did I leave my blue water bottle?,MEMORY_RETRIEVE
+Retrieve location for my main glasses,MEMORY_RETRIEVE
+Where were my office keys placed?,MEMORY_RETRIEVE
+Where did I keep my daily medicine?,MEMORY_RETRIEVE
+Find the remembered position of my cane,MEMORY_RETRIEVE
+Where did I leave my purse?,MEMORY_RETRIEVE
+Retrieve visual memory for my key ring,MEMORY_RETRIEVE
+Where did I put my daily spectacles?,MEMORY_RETRIEVE
+Where did I keep my keys?,MEMORY_RETRIEVE
+Where did I keep my wallet?,MEMORY_RETRIEVE
+Recall where I saved my sunglasses,MEMORY_RETRIEVE
+Check visual memory for my charger,MEMORY_RETRIEVE
+Where was my passport last recorded?,MEMORY_RETRIEVE
+Tell me where I kept my headphones,MEMORY_RETRIEVE
+What did I save in visual memory?,MEMORY_RETRIEVE
+List all saved items in my memory,MEMORY_RETRIEVE
+Where did I put my umbrella earlier?,MEMORY_RETRIEVE
+Recall the saved location of my notebook,MEMORY_RETRIEVE
+Where did I keep my wallet previously?,MEMORY_RETRIEVE
+Look up my house keys in visual memory,MEMORY_RETRIEVE
+Where was my backpack last saved?,MEMORY_RETRIEVE
+Remind me where I placed my spectacles,MEMORY_RETRIEVE
+Check my saved memory for the TV remote,MEMORY_RETRIEVE
+Where did I keep my medicine bottle?,MEMORY_RETRIEVE
+Tell me the last recorded spot for my phone,MEMORY_RETRIEVE
+Retrieve my saved watch location,MEMORY_RETRIEVE
+Where did I leave my jacket keys?,MEMORY_RETRIEVE
+Find where my inhaler was last recorded,MEMORY_RETRIEVE
+When does this milk box expire?,EXPIRY_QUERY
+What medicines expire this week?,EXPIRY_QUERY
+Check if this yogurt carton is expired,EXPIRY_QUERY
+Is anything in my pantry expired?,EXPIRY_QUERY
+Read the expiration date on this food label,EXPIRY_QUERY
+What is the expiry date of this medicine bottle?,EXPIRY_QUERY
+Is this canned soup past its expiry date?,EXPIRY_QUERY
+Which medicines in my storage expire soon?,EXPIRY_QUERY
+Check the best before date on this packet,EXPIRY_QUERY
+When is the expiration date for this milk?,EXPIRY_QUERY
+Are any of my stored items expired?,EXPIRY_QUERY
+Read the expiry date on this prescription,EXPIRY_QUERY
+Check if this juice bottle has expired,EXPIRY_QUERY
+What items expire this month?,EXPIRY_QUERY
+Is this eye drop bottle expired?,EXPIRY_QUERY
+Tell me the expiration date of this product,EXPIRY_QUERY
+Check expiry date for this bread loaf,EXPIRY_QUERY
+Are my insulin pens expired?,EXPIRY_QUERY
+What is the use by date on this cheese box?,EXPIRY_QUERY
+Check if any stored medicine is past expiry,EXPIRY_QUERY
+When does this food item expire?,EXPIRY_QUERY
+Read the best by date on this cereal,EXPIRY_QUERY
+Are there any expired items in my database?,EXPIRY_QUERY
+Check the expiration on this tablet strip,EXPIRY_QUERY
+Is this milk still safe to drink based on expiry?,EXPIRY_QUERY
+The milk expires on December 5th,EXPIRY_QUERY
+This medicine expires next Monday,EXPIRY_QUERY
+My yogurt expires tomorrow,EXPIRY_QUERY
+Save bread expiry date as 2026-12-20,EXPIRY_QUERY
+What expires soon?,EXPIRY_QUERY
+Is the milk expired?,EXPIRY_QUERY
+Which products are approaching expiry?,EXPIRY_QUERY
+Check all saved expiry dates,EXPIRY_QUERY
+The cheese expires in 5 days,EXPIRY_QUERY
+Record that my eye drops expire in December 2027,EXPIRY_QUERY
+Tell me which foods expire soon,EXPIRY_QUERY
+Are any medicines expired right now?,EXPIRY_QUERY
+When does Paracetamol expire?,EXPIRY_QUERY
+Check if my vitamins have expired,EXPIRY_QUERY
+Log milk expiry for 15th December,EXPIRY_QUERY
+This juice carton expires next Friday,EXPIRY_QUERY
+What is expiring in the next 7 days?,EXPIRY_QUERY
+Check the expiration date for yogurt,EXPIRY_QUERY
+Are there expired products in my records?,EXPIRY_QUERY
+My cough syrup expires on 12/2027,EXPIRY_QUERY
+Is there any obstacle on the floor ahead?,HAZARD_QUERY
+Are there open drawers or doors near me?,HAZARD_QUERY
+Check for trip hazards in my path,HAZARD_QUERY
+Is the walkway in front of me clear?,HAZARD_QUERY
+Do you see any objects on the floor I might trip over?,HAZARD_QUERY
+Is there a low table or stool ahead of me?,HAZARD_QUERY
+Check if there is a spill or hazard on the floor,HAZARD_QUERY
+Are there any sharp objects on this counter?,HAZARD_QUERY
+Is there any obstruction in front of the doorway?,HAZARD_QUERY
+Check for hazards in my path,HAZARD_QUERY
+Is there a chair blocking the hallway?,HAZARD_QUERY
+Are there wires or cords on the ground?,HAZARD_QUERY
+Check if the path to the door is safe,HAZARD_QUERY
+Do you see any hazard in front of me?,HAZARD_QUERY
+Is there an open cupboard door at head height?,HAZARD_QUERY
+Check for trip obstacles on the carpet,HAZARD_QUERY
+Is there a box on the floor?,HAZARD_QUERY
+Check if there are any obstacles nearby,HAZARD_QUERY
+Is there a step or floor level change ahead?,HAZARD_QUERY
+Check for path obstructions,HAZARD_QUERY
+Is there anything I might bump into?,HAZARD_QUERY
+Are there any loose items on the ground?,HAZARD_QUERY
+Check for safety hazards on the walkway,HAZARD_QUERY
+Is the floor clear of items?,HAZARD_QUERY
+Check if the corridor is free of obstacles,HAZARD_QUERY
+Is it safe to walk forward?,HAZARD_QUERY
+Warn me about any obstacles in my way,HAZARD_QUERY
+Is there something blocking the walkway?,HAZARD_QUERY
+Check for tripping hazards around my feet,HAZARD_QUERY
+Are there any bags blocking the floor?,HAZARD_QUERY
+Is the hallway clear to walk through?,HAZARD_QUERY
+Check for open cabinet doors near my head,HAZARD_QUERY
+Are there spilled liquids or hazards ahead?,HAZARD_QUERY
+Is my walking path free of furniture?,HAZARD_QUERY
+Check if a stool or chair is blocking the way,HAZARD_QUERY
+Any collision hazards in front of me?,HAZARD_QUERY
+Is there a cable on the floor I could trip on?,HAZARD_QUERY
+Check walkway safety before I step forward,HAZARD_QUERY
+Are there obstacles near the doorway?,HAZARD_QUERY
+Tell me if the path ahead has hazards,HAZARD_QUERY
+Is there an obstacle blocking my route?,HAZARD_QUERY
+Check for sharp edges or hazards on the table,HAZARD_QUERY
+Is there anything dangerous on the floor?,HAZARD_QUERY
+Scan the floor path for tripping hazards,HAZARD_QUERY
+Am I about to bump into a chair or table?,HAZARD_QUERY
+Did anything move on my desk?,CHANGE_DETECTION
+What changed in the room since earlier?,CHANGE_DETECTION
+Is my phone still on the table?,CHANGE_DETECTION
+Has anything been moved or taken away from the counter?,CHANGE_DETECTION
+Compare the desk layout with my previous observation,CHANGE_DETECTION
+Did someone move my keys?,CHANGE_DETECTION
+What objects are missing from the table?,CHANGE_DETECTION
+Has the room arrangement changed?,CHANGE_DETECTION
+Did any new object appear on the table?,CHANGE_DETECTION
+Is my coffee cup still in the same position?,CHANGE_DETECTION
+Detect any visual changes on this surface,CHANGE_DETECTION
+Are my spectacles still where I left them?,CHANGE_DETECTION
+What is different on the desk now?,CHANGE_DETECTION
+Did anything disappear from my view?,CHANGE_DETECTION
+Check if the water bottle was moved,CHANGE_DETECTION
+Compare this scene with the last snapshot,CHANGE_DETECTION
+Is everything still in place on the table?,CHANGE_DETECTION
+Did any object change position?,CHANGE_DETECTION
+Tell me if something was added to the desk,CHANGE_DETECTION
+Has the placement of my medicine box changed?,CHANGE_DETECTION
+Check for temporal changes on the table,CHANGE_DETECTION
+Is my laptop still on the desk?,CHANGE_DETECTION
+Did anything change on the counter?,CHANGE_DETECTION
+Were my keys moved to another spot?,CHANGE_DETECTION
+Detect room changes,CHANGE_DETECTION
+What changed on this table since last time?,CHANGE_DETECTION
+Compare current view with baseline,CHANGE_DETECTION
+Has anything moved since my earlier scan?,CHANGE_DETECTION
+Check if any item was removed from the shelf,CHANGE_DETECTION
+Did a new item appear on the nightstand?,CHANGE_DETECTION
+Has anything shifted position on the desk?,CHANGE_DETECTION
+Compare this room against the baseline snapshot,CHANGE_DETECTION
+Is anything missing from the counter now?,CHANGE_DETECTION
+Check for changes since my previous check,CHANGE_DETECTION
+Did the mug move from the left to the right?,CHANGE_DETECTION
+What looks different compared to earlier?,CHANGE_DETECTION
+Tell me what changed in this scene,CHANGE_DETECTION
+Was my bottle taken away from the desk?,CHANGE_DETECTION
+Check whether the table items changed,CHANGE_DETECTION
+Detect moved or missing objects here,CHANGE_DETECTION
+Compare with the saved scene baseline,CHANGE_DETECTION
+Did anything move around while I was away?,CHANGE_DETECTION
+Has the desk changed since earlier today?,CHANGE_DETECTION
+Check if my glasses changed position,CHANGE_DETECTION
+Spot any differences from the previous view,CHANGE_DETECTION
+Help me find my medicine bottle,TASK_ASSISTANCE
+Guide me to locate my keys on the table,TASK_ASSISTANCE
+Start task to help me read a bill,TASK_ASSISTANCE
+Assist me in finding my phone,TASK_ASSISTANCE
+Help me locate my water glass step by step,TASK_ASSISTANCE
+Guide me through scanning this document,TASK_ASSISTANCE
+Start guided search for my wallet,TASK_ASSISTANCE
+Help me find my reading glasses,TASK_ASSISTANCE
+Guide me to check the expiry date on this container,TASK_ASSISTANCE
+Assist me with organizing my medicine bottles,TASK_ASSISTANCE
+Help me scan my prescription box,TASK_ASSISTANCE
+Start task assistance to locate my cup,TASK_ASSISTANCE
+Guide me to align the camera over this paper,TASK_ASSISTANCE
+Help me locate my walking stick,TASK_ASSISTANCE
+Start task for reading food package label,TASK_ASSISTANCE
+Assist me in locating the door handle,TASK_ASSISTANCE
+Guide me step by step to find my notebook,TASK_ASSISTANCE
+Help me check if my medicine is present,TASK_ASSISTANCE
+Start task to read receipt subtotal,TASK_ASSISTANCE
+Guide my camera to position over the document,TASK_ASSISTANCE
+Assist me in searching for my earphones,TASK_ASSISTANCE
+Help me locate my inhaler on the table,TASK_ASSISTANCE
+Start interactive search task,TASK_ASSISTANCE
+Guide me to position the camera closer,TASK_ASSISTANCE
+Help me find my home keys,TASK_ASSISTANCE
+Guide me step by step to find my bottle,TASK_ASSISTANCE
+Start guided task to scan my medicine,TASK_ASSISTANCE
+Assist me step by step in reading this receipt,TASK_ASSISTANCE
+Walk me through checking this food label,TASK_ASSISTANCE
+Help me align the camera to read the expiry,TASK_ASSISTANCE
+Start a guided search for my charger,TASK_ASSISTANCE
+Guide me left or right to find the mug,TASK_ASSISTANCE
+Help me step by step to locate my bag,TASK_ASSISTANCE
+Start task to verify my prescription bottle,TASK_ASSISTANCE
+Assist me in framing this document for OCR,TASK_ASSISTANCE
+Guide me to find my umbrella,TASK_ASSISTANCE
+Start multi step search for my watch,TASK_ASSISTANCE
+Help me navigate my camera to the text,TASK_ASSISTANCE
+Guide me through finding my purse,TASK_ASSISTANCE
+Next step in my active search task,TASK_ASSISTANCE
+Start my morning indoor check,ROUTINE_QUERY
+Run my daily routine room scan,ROUTINE_QUERY
+Check my room setup routine,ROUTINE_QUERY
+Execute my morning assistive routine,ROUTINE_QUERY
+Run daily check on my desk and items,ROUTINE_QUERY
+Start my evening room inspection,ROUTINE_QUERY
+Run routine check for expired medicines,ROUTINE_QUERY
+Start daily hazard sweep,ROUTINE_QUERY
+Perform my daily indoor assistant check,ROUTINE_QUERY
+Run routine check on table items,ROUTINE_QUERY
+Start my standard morning scan,ROUTINE_QUERY
+Execute daily room routine,ROUTINE_QUERY
+Run routine check of my personal belongings,ROUTINE_QUERY
+Start daily assistive scan,ROUTINE_QUERY
+Perform my indoor health check routine,ROUTINE_QUERY
+Begin my morning room sweep,ROUTINE_QUERY
+Run my evening safety and expiry routine,ROUTINE_QUERY
+Do my daily pantry and room routine,ROUTINE_QUERY
+Start daily check for obstacles and expiring items,ROUTINE_QUERY
+Run morning sweep of my living room,ROUTINE_QUERY
+Execute my bedtime indoor routine check,ROUTINE_QUERY
+Start my regular daily assistant routine,ROUTINE_QUERY
+Perform daily routine inspection,ROUTINE_QUERY
+Run my morning essentials routine,ROUTINE_QUERY
+Begin daily routine hazard and memory check,ROUTINE_QUERY
+Start my morning routine scan now,ROUTINE_QUERY
+Run daily check across desk and medicine,ROUTINE_QUERY
+Execute evening assistive sweep,ROUTINE_QUERY
+Do my regular morning room inspection,ROUTINE_QUERY
+Start daily routine checkup,ROUTINE_QUERY
+Run my routine safety and medicine check,ROUTINE_QUERY
+Begin evening room setup routine,ROUTINE_QUERY
+Perform morning assistive scan,ROUTINE_QUERY
+Start daily indoor routine,ROUTINE_QUERY
+Run my routine room inspection,ROUTINE_QUERY
+What can you do?,GENERAL_QUERY
+How does OmniSense work?,GENERAL_QUERY
+What features are available in this app?,GENERAL_QUERY
+Tell me how to use OmniSense,GENERAL_QUERY
+What voice commands can I ask?,GENERAL_QUERY
+Explain your capabilities,GENERAL_QUERY
+What can OmniSense assist me with?,GENERAL_QUERY
+Help me understand how this visual assistant works,GENERAL_QUERY
+What tasks can you perform?,GENERAL_QUERY
+List available OmniSense features,GENERAL_QUERY
+How do I remember an object?,GENERAL_QUERY
+How do I check expiry dates?,GENERAL_QUERY
+What vision modules are active?,GENERAL_QUERY
+Can you explain how speech input works?,GENERAL_QUERY
+Tell me about OmniSense features,GENERAL_QUERY
+What kinds of help do you provide?,GENERAL_QUERY
+How can I use voice commands with OmniSense?,GENERAL_QUERY
+Explain what this assistant does,GENERAL_QUERY
+What are your main capabilities?,GENERAL_QUERY
+How do I use the camera and microphone?,GENERAL_QUERY
+Give me an introduction to OmniSense,GENERAL_QUERY
+What questions can I ask you?,GENERAL_QUERY
+How does offline mode work in OmniSense?,GENERAL_QUERY
+Tell me what features you support,GENERAL_QUERY
+How do I save an item to memory?,GENERAL_QUERY
+Explain how expiry tracking works,GENERAL_QUERY
+What can you help a visually impaired user with?,GENERAL_QUERY
+List the voice shortcuts I can say,GENERAL_QUERY
+How do I ask you to read a medicine bottle?,GENERAL_QUERY
+Explain your indoor assistance features,GENERAL_QUERY
+What tools are built into OmniSense?,GENERAL_QUERY
+How do I start a guided task?,GENERAL_QUERY
+Tell me how change detection works,GENERAL_QUERY
+What commands does OmniSense understand?,GENERAL_QUERY
+How do I use this assistive app?,GENERAL_QUERY
+Stop speaking,APP_CONTROL
+Repeat the last answer,APP_CONTROL
+Increase speech volume,APP_CONTROL
+Pause audio feedback,APP_CONTROL
+Speak slower please,APP_CONTROL
+Cancel active task,APP_CONTROL
+Silence output,APP_CONTROL
+Say that again,APP_CONTROL
+Stop current speech,APP_CONTROL
+Speak faster,APP_CONTROL
+Mute audio,APP_CONTROL
+Reset assistant state,APP_CONTROL
+Turn up the volume,APP_CONTROL
+Repeat last announcement,APP_CONTROL
+Stop listening,APP_CONTROL
+Please repeat what you just said,APP_CONTROL
+Be quiet,APP_CONTROL
+Stop talking,APP_CONTROL
+Cancel task,APP_CONTROL
+Abort the current task,APP_CONTROL
+Lower the speech speed,APP_CONTROL
+Speak a bit slower,APP_CONTROL
+Talk faster please,APP_CONTROL
+Repeat that response,APP_CONTROL
+Say the last response again,APP_CONTROL
+Mute voice feedback,APP_CONTROL
+Pause speaking now,APP_CONTROL
+Stop audio playback,APP_CONTROL
+Increase the voice volume,APP_CONTROL
+Reset the assistant,APP_CONTROL
+Cancel what you are doing,APP_CONTROL
+Read that back again,APP_CONTROL
+Slow down your voice,APP_CONTROL
+Speed up speech output,APP_CONTROL
+Silence the voice assistant,APP_CONTROL
+Clear my saved visual memory,PRIVACY_REQUEST
+Delete all stored object embeddings,PRIVACY_REQUEST
+Disable memory storage mode,PRIVACY_REQUEST
+Wipe my location history,PRIVACY_REQUEST
+Delete my remembered items,PRIVACY_REQUEST
+Clear database memory,PRIVACY_REQUEST
+Remove all personal stored keys and objects,PRIVACY_REQUEST
+Erase my visual memory records,PRIVACY_REQUEST
+Turn off visual object tracking memory,PRIVACY_REQUEST
+Delete stored medicine records,PRIVACY_REQUEST
+Clear all private user data,PRIVACY_REQUEST
+Reset visual memory database,PRIVACY_REQUEST
+Delete saved embedding vectors,PRIVACY_REQUEST
+Enable temporary private processing mode,PRIVACY_REQUEST
+Wipe memory history,PRIVACY_REQUEST
+Erase all saved expiry records and memory,PRIVACY_REQUEST
+Delete all my saved data for privacy,PRIVACY_REQUEST
+Wipe my personal visual memory database,PRIVACY_REQUEST
+Remove all remembered object locations,PRIVACY_REQUEST
+Clear all stored items and baselines,PRIVACY_REQUEST
+Forget everything I saved,PRIVACY_REQUEST
+Delete my privacy history,PRIVACY_REQUEST
+Purge all saved object records,PRIVACY_REQUEST
+Clear all expiry and memory records,PRIVACY_REQUEST
+Reset my private database completely,PRIVACY_REQUEST
+Erase all stored personal data,PRIVACY_REQUEST
+Delete everything from local memory,PRIVACY_REQUEST
+Wipe all stored scenes and items,PRIVACY_REQUEST
+Remove my personal memory entries,PRIVACY_REQUEST
+Clear all tracked items for privacy,PRIVACY_REQUEST
+Erase my saved history,PRIVACY_REQUEST
+Delete all stored expiry dates,PRIVACY_REQUEST
+Wipe all saved objects from database,PRIVACY_REQUEST
+Forget all my stored items,PRIVACY_REQUEST
+Clear private records now,PRIVACY_REQUEST
+Describe the surroundings,SCENE_DESCRIPTION
+What is right in front of me now?,SCENE_DESCRIPTION
+Tell me everything you see in the room,SCENE_DESCRIPTION
+Give me a quick description of my surroundings,SCENE_DESCRIPTION
+What does the area in front of me look like?,SCENE_DESCRIPTION
+What is this?,SCENE_DESCRIPTION
+What's this?,SCENE_DESCRIPTION
+What is that?,SCENE_DESCRIPTION
+What can you see?,SCENE_DESCRIPTION
+Tell me what you see,SCENE_DESCRIPTION
+Describe this,SCENE_DESCRIPTION
+What am I pointing at?,SCENE_DESCRIPTION
+What is on the chair?,SCENE_DESCRIPTION
+What is ahead?,SCENE_DESCRIPTION
+Is there a smartphone on the desk?,OBJECT_IDENTIFICATION
+Do you see any mugs or cups nearby?,OBJECT_IDENTIFICATION
+Can you spot a couch or sofa in front of me?,OBJECT_IDENTIFICATION
+How many people are in the room?,OBJECT_IDENTIFICATION
+Is there a backpack near the chair?,OBJECT_IDENTIFICATION
+Are there any plates or bowls on the counter?,OBJECT_IDENTIFICATION
+How many cups are on the table?,OBJECT_IDENTIFICATION
+Can you see any shoes by the door?,OBJECT_IDENTIFICATION
+Identify what object I am holding in my hand,OBJECT_IDENTIFICATION
+Tell me if there is a bottle or mug on the desk,OBJECT_IDENTIFICATION
+What object is this?,OBJECT_IDENTIFICATION
+Identify this object,OBJECT_IDENTIFICATION
+Do you see a chair?,OBJECT_IDENTIFICATION
+Is there a chair?,OBJECT_IDENTIFICATION
+Read the text in front of me,DOCUMENT_READING
+Read what is written on this page,DOCUMENT_READING
+Can you read this note aloud?,DOCUMENT_READING
+Tell me what text is printed here,DOCUMENT_READING
+Read the words in front of the camera,DOCUMENT_READING
+What does the letter say?,DOCUMENT_READING
+Read the printed paragraph on this letter,DOCUMENT_READING
+What does it say?,DOCUMENT_READING
+Can you read this?,DOCUMENT_READING
+Read it,DOCUMENT_READING
+What is this medicine?,MEDICINE_READING
+Read the label on this pill bottle,MEDICINE_READING
+Tell me what tablets these are,MEDICINE_READING
+Read the dosage instructions on this medicine,MEDICINE_READING
+Identify the medication in my hand,MEDICINE_READING
+What medicine bottle am I holding?,MEDICINE_READING
+Read the tablet strip label in my hand,MEDICINE_READING
+Read the name of these ear drops or eye drops,MEDICINE_READING
+What medication name is printed on this pack?,MEDICINE_READING
+Read the calories and allergens on this packet,FOOD_LABEL_READING
+Does this food box contain peanuts or dairy?,FOOD_LABEL_READING
+Read the ingredients printed on this food carton,FOOD_LABEL_READING
+What is the nutrition information on this jar?,FOOD_LABEL_READING
+Check the allergen label on this snack bag,FOOD_LABEL_READING
+Read the food label on this pasta box,FOOD_LABEL_READING
+What cereal brand and nutrition is on this box?,FOOD_LABEL_READING
+Read the front of this cereal or snack packet,FOOD_LABEL_READING
+Read the total on this shopping receipt,BILL_READING
+How much is the grand total on this bill?,BILL_READING
+Read the store name and amount on this receipt,BILL_READING
+What is the final amount due on this invoice?,BILL_READING
+Tell me the total price on this bill slip,BILL_READING
+I kept my phone in the bedroom,MEMORY_STORE
+I moved my keys to the kitchen,MEMORY_STORE
+I put my glasses on the nightstand,MEMORY_STORE
+I left my wallet on the study desk,MEMORY_STORE
+Forget my keys,MEMORY_STORE
+Delete my wallet from visual memory,MEMORY_STORE
+Remove sunglasses from memory,MEMORY_STORE
+Update my charger location to the living room,MEMORY_STORE
+Can you tell me where my wallet is?,MEMORY_RETRIEVE
+Do you remember where I placed my glasses?,MEMORY_RETRIEVE
+Where's my phone?,MEMORY_RETRIEVE
+Tell me where I kept my charger,MEMORY_RETRIEVE
+What items did I ask you to remember?,MEMORY_RETRIEVE
+List all saved items in visual memory,MEMORY_RETRIEVE
+Where did I leave my keys previously?,MEMORY_RETRIEVE
+Find my saved keys in visual memory,MEMORY_RETRIEVE
+Look up my saved glasses in memory,MEMORY_RETRIEVE
+Retrieve the saved location for my keys,MEMORY_RETRIEVE
+Check visual memory for my saved wallet,MEMORY_RETRIEVE
+My Paracetamol expires on 15 December 2026,EXPIRY_QUERY
+Track my Paracetamol expiry,EXPIRY_QUERY
+Track my Aspirin expiry,EXPIRY_QUERY
+My medicine expires next month,EXPIRY_QUERY
+Update Paracetamol expiry to 20 January 2027,EXPIRY_QUERY
+Delete Paracetamol from expiry,EXPIRY_QUERY
+Remove milk from expiry tracking,EXPIRY_QUERY
+Tell me the expiry date of the medicine I registered,EXPIRY_QUERY
+When does my Paracetamol expire?,EXPIRY_QUERY
+Is any of my medicine expired?,EXPIRY_QUERY
+Which medicines are expiring soon?,EXPIRY_QUERY
+Warn me about any hazards ahead,HAZARD_QUERY
+Is the path ahead safe to walk?,HAZARD_QUERY
+Check for obstacles in front of my feet,HAZARD_QUERY
+Are there any chairs blocking my path?,HAZARD_QUERY
+Do you detect any tripping hazards nearby?,HAZARD_QUERY
+Is anything blocking me?,HAZARD_QUERY
+Is something in my way?,HAZARD_QUERY
+Any obstacles ahead?,HAZARD_QUERY
+Save this as my scene baseline,CHANGE_DETECTION
+Update the scene baseline,CHANGE_DETECTION
+Reset my room baseline,CHANGE_DETECTION
+Has anything moved since my last check?,CHANGE_DETECTION
+Did someone take anything off the desk?,CHANGE_DETECTION
+Next step,TASK_ASSISTANCE
+Continue the guided task,TASK_ASSISTANCE
+Help me find my keys step by step,TASK_ASSISTANCE
+Guide me to scan this medicine label,TASK_ASSISTANCE
+"I found it, finish task",TASK_ASSISTANCE
+Run my morning routine,ROUTINE_QUERY
+Start my daily safety and expiry routine,ROUTINE_QUERY
+Do my evening room sweep,ROUTINE_QUERY
+Perform daily indoor checkup,ROUTINE_QUERY
+What can OmniSense help me with?,GENERAL_QUERY
+How do I track expiry dates?,GENERAL_QUERY
+How do I save an object in memory?,GENERAL_QUERY
+Tell me what voice commands work here,GENERAL_QUERY
+Stop speaking right now,APP_CONTROL
+Speak a little slower,APP_CONTROL
+Talk faster,APP_CONTROL
+Repeat that please,APP_CONTROL
+Cancel the current task,APP_CONTROL
+Delete all my personal data,PRIVACY_REQUEST
+Wipe all memory and expiry records,PRIVACY_REQUEST
+Clear all saved data right now,PRIVACY_REQUEST
+Erase everything stored in the app,PRIVACY_REQUEST

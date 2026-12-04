@@ -29,28 +29,28 @@ jobs:
           cache: true
 
       - name: Install Dependencies
-        working-directory: omnisense2.0
+        working-directory: omnisense3.0
         run: flutter pub get
 
       - name: Run Tests
-        working-directory: omnisense2.0
+        working-directory: omnisense3.0
         run: flutter test
 
       - name: Build Release APK
-        working-directory: omnisense2.0
+        working-directory: omnisense3.0
         run: flutter build apk --release
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: omnisense-release-apk
-          path: omnisense2.0/build/app/outputs/flutter-apk/app-release.apk
+          path: omnisense3.0/build/app/outputs/flutter-apk/app-release.apk
 
       - name: Create Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: omnisense2.0/build/app/outputs/flutter-apk/app-release.apk
+          files: omnisense3.0/build/app/outputs/flutter-apk/app-release.apk
           name: Release ${{ github.ref_name }}
           draft: false
           prerelease: false
