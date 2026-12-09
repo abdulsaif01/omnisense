@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import '../core/constants/app_constants.dart';
+import '../core/utilities/image_quality.dart';
 import '../ml/embeddings/embedding_service_interface.dart';
 import '../ml/embeddings/mobile_embedding_service.dart';
 import '../ml/object_detector/mobile_object_detector.dart';
@@ -655,8 +656,13 @@ class AssistantOrchestrator {
       }
       return res.responseText;
     }
-    if (qLower.contains('repeat') || qLower.contains('again')) {
-      return _lastSpokenResponse;
+    if (qLower.contains('repeat') ||
+        qLower.contains('again') ||
+        qLower.contains('what did you say') ||
+        qLower.contains('pardon')) {
+      return _lastSpokenResponse.trim().isNotEmpty
+          ? _lastSpokenResponse
+          : 'Nothing has been spoken yet.';
     }
     if (qLower.contains('slower')) {
       await ttsService.setSpeechRate(0.35);
@@ -1098,8 +1104,20 @@ class AssistantOrchestrator {
         if (!hasImage) {
           responseText = 'No camera frame was captured. Please try again.';
         } else {
+          final qLower = query.toLowerCase();
+          final wantsLightOrColor = qLower.contains('color') ||
+              qLower.contains('colour') ||
+              qLower.contains('light') ||
+              qLower.contains('bright') ||
+              qLower.contains('dark');
           final dets = await ensureDetections();
-          responseText = SpatialReasoningEngine.generateSceneDescription(dets);
+          if (wantsLightOrColor) {
+            final lightInfo = ImageQualityChecker.describeLightingAndColors(imageBytes);
+            final objPart = dets.isEmpty ? '' : ' ${SpatialReasoningEngine.generateSceneDescription(dets)}';
+            responseText = '${lightInfo.spokenSummary}$objPart';
+          } else {
+            responseText = SpatialReasoningEngine.generateSceneDescription(dets);
+          }
           if (await ChangeDetectionEngine.getBaseline() == null) {
             await ChangeDetectionEngine.saveBaseline(
               detections: dets,

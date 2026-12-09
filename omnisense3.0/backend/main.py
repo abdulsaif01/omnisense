@@ -432,7 +432,13 @@ async def process_multimodal_query(req: QueryRequest):
                     response_text = "No readable text was detected in the current image."
 
             elif raw_intent == "SCENE_DESCRIPTION":
-                response_text = vision_result.get("scene", "No objects or text detected in current image.")
+                q_lower = query_text.lower()
+                if any(k in q_lower for k in ["color", "colour", "light", "bright", "dark"]):
+                    light_summary = VisionEngine.describe_lighting_and_colors(req.image_b64)
+                    scene_part = vision_result.get("scene", "")
+                    response_text = f"{light_summary} {scene_part}".strip() if objects else light_summary
+                else:
+                    response_text = vision_result.get("scene", "No objects or text detected in current image.")
                 # Save initial baseline automatically if none exists yet
                 if change_service.get_baseline(user_id=user_id, scene_name=scene_name) is None:
                     grid_sig = change_service.compute_grid_signature(req.image_b64)

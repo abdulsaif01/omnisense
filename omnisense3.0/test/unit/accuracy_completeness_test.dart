@@ -325,9 +325,12 @@ void main() {
         'What is this?': 'SCENE_DESCRIPTION',
         'What can you see?': 'SCENE_DESCRIPTION',
         "Tell me what's in front of me": 'SCENE_DESCRIPTION',
+        'What color is this?': 'SCENE_DESCRIPTION',
+        'Is the light on?': 'SCENE_DESCRIPTION',
         'What object is this?': 'OBJECT_IDENTIFICATION',
         'Is there a chair?': 'OBJECT_IDENTIFICATION',
         'What can you do?': 'GENERAL_QUERY',
+        'Say that again': 'APP_CONTROL',
       };
 
       for (final entry in cases.entries) {
@@ -335,6 +338,18 @@ void main() {
         expect(res.rawIntentLabel, equals(entry.value), reason: 'Query: ${entry.key}');
         expect(res.confidenceLevel, equals('HIGH'), reason: 'Query: ${entry.key}');
       }
+    });
+
+    test('ImageQualityChecker describes ambient lighting and dominant center color accurately', () {
+      final darkJpg = _encodeTestJpeg(10, 10, 10);
+      final darkReport = ImageQualityChecker.describeLightingAndColors(darkJpg);
+      expect(darkReport.lightingLevel, contains('dark'));
+      expect(darkReport.dominantColor, equals('black'));
+
+      final blueJpg = _encodeTestJpeg(30, 90, 220);
+      final blueReport = ImageQualityChecker.describeLightingAndColors(blueJpg);
+      expect(blueReport.dominantColor, equals('blue'));
+      expect(blueReport.spokenSummary, contains('blue'));
     });
   });
 }

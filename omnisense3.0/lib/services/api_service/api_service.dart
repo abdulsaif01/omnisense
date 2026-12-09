@@ -132,6 +132,11 @@ class ApiService {
         orderedCandidates.add(c);
       }
     }
+    for (final altPortUrl in const ['http://10.0.2.2:8001', 'http://127.0.0.1:8001']) {
+      if (!orderedCandidates.contains(altPortUrl)) {
+        orderedCandidates.add(altPortUrl);
+      }
+    }
 
     String lastErr = 'Connection refused';
 

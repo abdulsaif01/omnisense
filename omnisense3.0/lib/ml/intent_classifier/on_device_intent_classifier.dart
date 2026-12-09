@@ -156,8 +156,13 @@ class OnDeviceIntentClassifier implements IntentClassifier {
     ).hasMatch(qClean) ||
         qClean.contains('routine');
 
-    // 0. General "how-to / capabilities" questions should never be hijacked by keyword rules
-    if (isHowToGeneral) {
+    // 0. General "how-to / capabilities" and repeat/app-control commands
+    if (RegExp(
+      r'^(?:repeat(?: that)?|say that again|what did you say|pardon|come again|stop speaking|stop audio|speak slower|speak faster|slower|faster|volume up|louder)$',
+    ).hasMatch(qClean)) {
+      rawLabel = 'APP_CONTROL';
+      maxProb = max(maxProb, 0.92);
+    } else if (isHowToGeneral) {
       rawLabel = 'GENERAL_QUERY';
       maxProb = max(maxProb, 0.90);
     }
@@ -347,7 +352,15 @@ class OnDeviceIntentClassifier implements IntentClassifier {
         qClean == 'what s that' ||
         qClean == 'what am i pointing at' ||
         qClean == 'what am i looking at' ||
-        qClean == 'what am i holding') {
+        qClean == 'what am i holding' ||
+        qClean.contains('what color') ||
+        qClean.contains('what colour') ||
+        qClean.contains('is the light on') ||
+        qClean.contains('lights on') ||
+        qClean.contains('is it dark') ||
+        qClean.contains('is it bright') ||
+        qClean.contains('check lighting') ||
+        qClean.contains('how bright')) {
       rawLabel = 'SCENE_DESCRIPTION';
       maxProb = max(maxProb, 0.90);
     }

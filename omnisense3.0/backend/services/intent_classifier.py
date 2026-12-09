@@ -90,7 +90,12 @@ class IntentClassifierService:
             q_lower,
         )) or "routine" in q_lower
 
-        # 0. General "how-to / capabilities" questions should never be hijacked by keyword rules
+        # 0. Repeat / speech controls and general "how-to / capabilities" questions
+        if re.match(
+            r"^(?:repeat(?: that)?|say that again|what did you say|pardon|come again|stop speaking|stop audio|speak slower|speak faster|slower|faster|volume up|louder)$",
+            q_lower,
+        ):
+            return ("APP_CONTROL", max(prob, 0.92))
         if is_how_to_general:
             return ("GENERAL_QUERY", max(prob, 0.90))
 
@@ -170,20 +175,30 @@ class IntentClassifierService:
                 return ("BILL_READING", max(prob, 0.88))
             return ("DOCUMENT_READING", max(prob, 0.88))
 
-        # 9. Explicit Scene Description & Short Everyday Visual Questions
+        # 9. Explicit Scene Description & Short Everyday Visual / Lighting / Color Questions
         if any(k in q_lower for k in [
             "describe the scene", "describe the surroundings", "describe surroundings",
-            "describe what you see", "tell me what you see", "what can you see", "what do you see",
-            "what is in front of me", "what is around me",
+            "describe what", "tell me what you see", "tell me what s in front",
+            "what can you see", "what do you see", "what is in front of me",
+            "what s in front", "whats in front", "what is around me", "what s around",
+            "whats around", "look around", "scan the room", "tell me about the objects",
+            "describe the objects", "describe objects", "what color", "what colour",
+            "is the light on", "lights on", "is it dark", "is it bright", "check lighting", "how bright",
         ]) or q_lower in {
             "describe this", "what is this", "whats this", "what s this",
             "what is that", "whats that", "what s that",
-            "what am i pointing at", "what am i looking at",
+            "what am i pointing at", "what am i looking at", "what am i holding",
         }:
             return ("SCENE_DESCRIPTION", max(prob, 0.90))
 
         # 10. Short Object Identification & Hazard Questions
-        if q_lower in {"what object is this", "identify this object", "identify this", "what thing is this"}:
+        if q_lower in {
+            "what object is this", "what item is this", "identify this object",
+            "identify this", "what thing is this",
+        } or any(
+            q_lower.startswith(p)
+            for p in ["is there a ", "is there an ", "are there any ", "do you see a ", "do you see an ", "can you see a ", "how many "]
+        ):
             return ("OBJECT_IDENTIFICATION", max(prob, 0.88))
         if any(k in q_lower for k in ["blocking me", "in my way", "safe to walk", "bump into"]):
             return ("HAZARD_QUERY", max(prob, 0.88))

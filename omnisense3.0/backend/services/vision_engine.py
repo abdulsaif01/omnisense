@@ -1,6 +1,7 @@
 import base64
 import io
 import hashlib
+import re
 import uuid
 from datetime import datetime
 from typing import List, Dict, Any, Optional
@@ -79,6 +80,30 @@ class VisionEngine:
         is_count = "how many" in q_lower
         matches = cls.find_matching_objects(query, objects)
         if not matches:
+            if is_count and re.search(r"\b(?:objects?|items?|things?)\b", q_lower) and objects:
+                summary = ", ".join(f"a {o.get('label', 'object')}" for o in objects[:4])
+                return f"I count {len(objects)} object{'' if len(objects) == 1 else 's'}: {summary}."
+            if re.search(
+                r"\b(?:what object|what thing|what item|identify this|what is this|what is that|describe this|tell me what)\b",
+                q_lower,
+            ) and objects:
+                ranked = sorted(
+                    objects,
+                    key=lambda o: abs(
+                        float(o.get("boundingBox", {}).get("right", 0)) - float(o.get("boundingBox", {}).get("left", 0))
+                    )
+                    * abs(
+                        float(o.get("boundingBox", {}).get("bottom", 0)) - float(o.get("boundingBox", {}).get("top", 0))
+                    )
+                    * float(o.get("confidence", 0.5)),
+                    reverse=True,
+                )
+                top = ranked[0]
+                loc = top.get("spatialLocation", "in front of you")
+                prox = cls.describe_proximity(top.get("boundingBox", {}))
+                others = list(dict.fromkeys(o["label"] for o in ranked[1:] if o.get("label") != top.get("label")))[:3]
+                extra = f" I also see {', '.join(others)}." if others else ""
+                return f"This looks like a {top['label']} {loc} ({prox}).{extra}"
             if is_count:
                 if objects:
                     names = ", ".join(dict.fromkeys(o.get("label", "object") for o in objects))
@@ -315,4 +340,68 @@ class VisionEngine:
             parts.append(f"Additionally, I see {', '.join(low_conf)}.")
         
         return " ".join(parts)
+
+    @staticmethod
+    def describe_lighting_and_colors(image_b64: Optional[str]) -> str:
+        """Evaluates ambient brightness and center-region dominant color from base64 image."""
+        if not image_b64:
+            return "No camera image was provided to check lighting or colors."
+        try:
+            payload = image_b64.split(",", 1)[1] if "," in image_b64 else image_b64
+            im = Image.open(io.BytesIO(base64.b64decode(payload))).convert("RGB").resize((48, 48))
+            pixels = list(im.getdata())
+            mean_lum = sum(0.299 * r + 0.587 * g + 0.114 * b for r, g, b in pixels) / len(pixels)
+            if mean_lum < 28:
+                lighting = "very dark (lights appear off or camera is covered)"
+            elif mean_lum < 70:
+                lighting = "dimly lit"
+            elif mean_lum < 165:
+                lighting = "moderately lit"
+            else:
+                lighting = "brightly lit"
+
+            cr = cg = cb = cnt = 0
+            for y in range(16, 32):
+                for x in range(16, 32):
+                    r, g, b = pixels[y * 48 + x]
+                    cr += r
+                    cg += g
+                    cb += b
+                    cnt += 1
+            r, g, b = (cr / cnt) / 255.0, (cg / cnt) / 255.0, (cb / cnt) / 255.0
+            mx, mn = max(r, g, b), min(r, g, b)
+            d = mx - mn
+            sat = 0.0 if mx == 0 else d / mx
+            if mx < 0.18:
+                color = "black"
+            elif sat < 0.15:
+                color = "white" if mx > 0.78 else "gray"
+            else:
+                if mx == r:
+                    hue = 60.0 * (((g - b) / d) % 6.0)
+                elif mx == g:
+                    hue = 60.0 * (((b - r) / d) + 2.0)
+                else:
+                    hue = 60.0 * (((r - g) / d) + 4.0)
+                if hue < 0:
+                    hue += 360.0
+                if hue < 18 or hue >= 342:
+                    color = "pink" if (mx > 0.72 and sat < 0.55) else "red"
+                elif hue < 45:
+                    color = "brown" if mx < 0.45 else "orange"
+                elif hue < 70:
+                    color = "yellow"
+                elif hue < 155:
+                    color = "green"
+                elif hue < 195:
+                    color = "teal"
+                elif hue < 260:
+                    color = "blue"
+                elif hue < 315:
+                    color = "purple"
+                else:
+                    color = "pink"
+            return f"The scene looks {lighting}, and the center area appears mostly {color}."
+        except Exception:
+            return "Unable to inspect lighting and colors from the current frame."
 

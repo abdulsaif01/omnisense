@@ -1,112 +1,51 @@
-# OmniSense: A Multimodal AI-Based Indoor Visual Assistant for Visually Impaired Users
+# OmniSense v3.0: Multimodal AI Indoor Visual Assistant
 
 [![Flutter](https://img.shields.io/badge/Framework-Flutter%203.47-blue.svg)](https://flutter.dev)
 [![Android](https://img.shields.io/badge/Platform-Android%20API%2021%2B-green.svg)](https://developer.android.com)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](../LICENSE)
 
 ---
 
 ## 1. Abstract
-OmniSense is a voice-first, accessible, multimodal indoor visual assistant designed specifically for visually impaired users. Built on a hybrid edge AI paradigm, OmniSense pairs lightweight pretrained perception models (object detection, OCR, visual embeddings) with a custom-developed, confidence-aware machine learning intent classification and adaptive routing engine. Operating primarily on-device on Android, OmniSense delivers real-time spatial guidance, document reading, visual object memory, expiry tracking, and temporal change detection without relying on proprietary cloud generative models.
+OmniSense is a voice-first, accessible, multimodal indoor visual assistant designed for visually impaired users. Combining lightweight on-device perception (`yolov8n_320.tflite`, Google ML Kit OCR, 64-D visual embeddings, ambient lighting/color analysis) with a confidence-aware 16-intent machine learning router and optional FastAPI backend, OmniSense runs end-to-end on Android without proprietary cloud generative models.
 
 ---
 
-## 2. Problem Statement
-Visually impaired individuals face significant independence barriers in unfamiliar or complex indoor environments—such as locating personal items, reading medicine labels, detecting hazards, and recognizing temporal ambient changes. Existing mobile assistive tools suffer from high cloud latency, privacy vulnerabilities, reliance on internet connectivity, and rigid single-task routing. OmniSense solves these challenges through an edge-native, confidence-calibrated adaptive routing architecture.
+## 2. Implemented Capabilities
+
+- [x] **Android Foundation & Voice UX:** Camera auto-start, frame quality checks, native Android `SpeechRecognizer` bridge, TalkBack semantics, haptic/TTS feedback, and speech controls (`"Repeat"`, `"Say that again"`, `"Slower"`, `"Faster"`).
+- [x] **Intent Classification ML System:** 800-sample 16-class dataset (`ml/datasets/generate_dataset.py`), TF-IDF + Logistic Regression (`ml/training/train_intent_models.py`, Test Acc `0.9083`, Macro F1 `0.9164`), and conversational disambiguation.
+- [x] **Adaptive Multimodal Routing:** Calibrated `HIGH` / `MEDIUM` / `LOW` confidence routing with task-continuation handling and fast 2s offline fallback.
+- [x] **On-Device Object Detection & Spatial Reasoning:** `yolov8n_320.tflite` with `ByteBuffer` execution, EXIF orientation baking, area-averaged downscaling, 65% center-crop fallback, 9-region spatial grid localization, proximity labels, counting, and obstacle hazard prioritization.
+- [x] **Ambient Lighting & Dominant Color Check:** Deterministic brightness (`dark` to `brightly lit`) and center HSV color estimation.
+- [x] **Document & OCR Intelligence:** ML Kit OCR + weighted classification across medicine labels, receipts/bills, nutrition/food labels, and general documents.
+- [x] **Visual Memory & Embeddings:** Local SQLite database + 64-D hue/luminance/edge/opponent-color embeddings and synonym-aware object retrieval.
+- [x] **Expiry, Change Detection & Task State Machine:** Calendar-safe date parsing, local notification scheduling, baseline comparison, and multi-step guided search/routine workflows.
 
 ---
 
-## 3. Core System Architecture
-
-```text
-                     OMNISENSE
-                         │
-              ┌──────────┴──────────┐
-              │                     │
-           CAMERA              MICROPHONE
-              │                     │
-              ↓                     ↓
-      Frame Selection          Speech-to-Text
-              │                     │
-              └──────────┬──────────┘
-                         ↓
-                 INPUT PROCESSING
-                         ↓
-                ML INTENT CLASSIFIER
-                         ↓
-                 INTENT + CONFIDENCE
-                         ↓
-             CONFIDENCE-AWARE ROUTER
-                         │
-       ┌─────────────────┼─────────────────┐
-       ↓                 ↓                 ↓
- Object Detection       OCR          Visual Memory
-       │                 │                 │
-       ↓                 ↓                 ↓
- Scene/Spatial       Document        Personal Object
- Understanding       Understanding    Recognition
-       │                 │                 │
-       └─────────────────┼─────────────────┘
-                         ↓
-               Additional Modules
-          ┌──────────────┼──────────────┐
-          ↓              ↓              ↓
-      Expiry         Change          Task Engine
-      Engine        Detection
-          └──────────────┼──────────────┘
-                         ↓
-                Confidence Assessment
-                         ↓
-                 Response Generation
-                         ↓
-                  Text-to-Speech
-                         ↓
-                  Audio Feedback
-```
-
----
-
-## 4. Key Contributions & Novelty
-- **Hybrid AI Architecture:** Open-source perception engines integrated with custom ML intent routing.
-- **Confidence-Aware Adaptive Router:** Intelligent request routing with multi-tier confidence thresholding and active perception clarification.
-- **Visual Memory Engine:** SQLite + Cosine Similarity embedding search for tracking user-defined personal items.
-- **Indoor Task State Machine:** Multi-step task assistance for guided search, document reading, and expiry verification.
-- **Accessibility-First Design:** Full Android TalkBack compatibility, voice-first push-to-talk interaction, haptic state feedback, and high-contrast visuals.
-
----
-
-## 5. Development Phases Roadmap
-- [x] **Phase 1: Android Foundation & Voice UX:** Camera auto-start, frame selection pipeline, accessible mic control, haptic/TTS feedback.
-- [ ] **Phase 2: Intent Classification ML System:** Dataset generation, TF-IDF + Logistic Regression/Linear SVM, confidence calibration.
-- [ ] **Phase 3: Adaptive Routing Framework:** Multimodal task dispatch, medium-confidence clarification, and low-confidence fallback.
-- [ ] **Phase 4: Object Detection & Spatial Reasoning:** On-device TFLite object detector with 9-region spatial grid localization.
-- [ ] **Phase 5: Document & OCR Intelligence:** Structured medicine, bill, and food label parsing with preprocessed OCR.
-- [ ] **Phase 6: Visual Memory & Embeddings:** Local SQLite database + MobileNet vector embeddings for object retrieval.
-- [ ] **Phase 7: Expiry & Temporal Intelligence:** Date parsing, Android local notifications scheduler, change detection.
-- [ ] **Phase 8: Research Evaluation & Ablation Study:** Empirical benchmark logging across baseline vs proposed ML router.
-
----
-
-## 6. Android Setup & Building
+## 3. Setup & Building
 
 ### Prerequisites
-- Flutter SDK 3.47+
-- Android Studio / Android SDK (API 35, Min SDK 21)
-- Java 17
+- Flutter SDK (Java 17, Android SDK)
+- Python 3.12+ (for backend / ML training)
 
-### Building the Project
+### Flutter App
 ```bash
-# Clone & install dependencies
 flutter pub get
-
-# Run unit tests
-flutter test
-
-# Build release APK
+flutter analyze --no-pub
+flutter test --no-pub
 flutter build apk --release
 ```
 
+### FastAPI Backend
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
 ---
 
-## 7. Research Model Selection
-Detailed model evaluation and license tracking can be viewed in [docs/model_selection.md](file:///c:/Users/saisr/OneDrive/Desktop/omnisense3.0/docs/model_selection.md).
+## 4. Model Notes
+Detailed model evaluation and license tracking can be viewed in [docs/model_selection.md](docs/model_selection.md).

@@ -1,180 +1,91 @@
 # OmniSense: A Multimodal AI-Based Indoor Visual Assistant for Visually Impaired Users
 
 [![Target Platform](https://img.shields.io/badge/Platform-Android_Flutter-blue.svg)](https://flutter.dev)
-[![Local AI](https://img.shields.io/badge/AI_Engine-100%25_On--Device_Local_ML-green.svg)](https://scikit-learn.org)
+[![On-Device Vision](https://img.shields.io/badge/Vision-YOLOv8n_TFLite_%2B_ML_Kit_OCR-green.svg)](https://www.tensorflow.org/lite)
 [![Privacy First](https://img.shields.io/badge/Privacy-Offline_SQLite-orange.svg)](https://sqlite.org)
 
-**OmniSense** is an open-source, local-first multimodal indoor visual assistant developed for visually impaired users. Unlike cloud-dependent multimodal solutions that rely on proprietary cloud VLMs (e.g. Gemini, OpenAI GPT-4V), OmniSense operates completely on-device using modular machine-learning models, classical computer vision, OCR, spatial reasoning coordinate algorithms, and local SQLite databases.
+**OmniSense** is an open-source, local-first multimodal indoor visual assistant for visually impaired users. Built around **Confidence-Aware Adaptive Multimodal Routing**, OmniSense combines an on-device Flutter Android client (`omnisense3.0/`) with an optional local FastAPI inference backend (`omnisense3.0/backend/`).
 
-The core research contribution of OmniSense is **Confidence-Aware Adaptive Multimodal Routing**, an efficient architecture that classifies user intent using lightweight machine learning and dynamically dispatches tasks to specialized modules or initiates active perception when classifier confidence is low.
+When the backend is offline or unreachable, the app executes the full perception, reasoning, and memory pipeline on-device using TensorFlow Lite (`yolov8n_320.tflite`), Google ML Kit Text Recognition, deterministic spatial reasoning, 64-D visual embeddings, and SQLite persistence.
 
 ---
 
-## 1. System Architecture
+## 1. Repository Structure
 
 ```text
-                    OMNISENSE
-                        │
-                        ↓
-                Android Application
-                     Flutter
-                        │
-        ┌───────────────┴────────────────┐
-        │                                │
-      Camera                         Microphone
-        │                                │
-        ↓                                ↓
- Frame Selection                    Speech-to-Text
-        │                                │
-        └───────────────┬────────────────┘
-                        ↓
-                Input Processing
-                        ↓
-              ML Intent Classifier (TF-IDF + LogReg / SVM)
-                        ↓
-             Intent + Confidence (Probability Calibrated)
-                        ↓
-              Adaptive Multimodal Router
-                        │
-        ┌───────────────┼────────────────┐
-        ↓               ↓                ↓
-   Vision Module    OCR Module     Memory Module
-        │               │                │
-        ↓               ↓                ↓
- Object Detection   Text Extraction   Retrieval
- Spatial Reasoning  Document Parsing  Embedding Matching
-        │               │                │
-        └───────────────┼────────────────┘
-                        ↓
-              Confidence Assessment
-                        ↓
-              Response Generation
-                        ↓
-                Text-to-Speech
-                        ↓
-              Audio + Haptic Feedback
+omnisense/
+├── omnisense3.0/               # Active v3.0 Flutter app, FastAPI backend, ML & tests
+│   ├── lib/                    # On-device UI, orchestrator, TFLite detector, OCR, memory, tasks
+│   ├── backend/                # FastAPI server (main.py + modular services/)
+│   ├── assets/models/          # intent_model.json, yolov8n_320.tflite, coco_labels.txt
+│   ├── ml/                     # Intent dataset generator (800 samples) & TF-IDF training scripts
+│   └── test/                   # Flutter unit & widget test suites
+├── omnisense2.0/               # Legacy v2.0 baseline implementation
+├── experiments/                # Standalone intent & OCR evaluation scripts
+├── .github/workflows/deploy.yml# GitHub Actions CI (pub get, flutter test, release APK)
+└── Dockerfile                  # Containerized FastAPI v3.0 backend
 ```
 
 ---
 
-## 2. Core Features & Capabilities
+## 2. Core Features (v3.0)
 
-### 1. Confidence-Aware Adaptive Multimodal Routing
-- **16 Configurable Intent Classes:** `SCENE_DESCRIPTION`, `OBJECT_IDENTIFICATION`, `DOCUMENT_READING`, `MEDICINE_READING`, `FOOD_LABEL_READING`, `BILL_READING`, `MEMORY_STORE`, `MEMORY_RETRIEVE`, `EXPIRY_QUERY`, `HAZARD_QUERY`, `CHANGE_DETECTION`, `TASK_ASSISTANCE`, `ROUTINE_QUERY`, `GENERAL_QUERY`, `PRIVACY_REQUEST`, `APP_CONTROL`.
-- **Confidence Calibration Thresholds:**
-  - **HIGH (prob ≥ 0.70):** Direct module dispatch.
-  - **MEDIUM (0.45 ≤ prob < 0.70):** Direct module dispatch with low-confidence notice.
-  - **LOW (prob < 0.45):** Active perception / clarification prompt ("Would you like me to identify objects or read text?").
-
-### 2. Local Computer Vision & Spatial Reasoning
-- On-device detection of common indoor objects (`phone`, `bottle`, `keys`, `chair`, `table`, `laptop`, `book`, etc.).
-- Bounding box 2D spatial coordinate converter (`upper-left`, `center-right`, `lower-center`).
-- Deterministic, hallucination-free scene descriptions ("I see a bottle on your upper-left and a phone at the center-right.").
-
-### 3. Visual Personal Object Memory (SQLite)
-- Stores personal visual item locations with timestamp and location context.
-- Cosine similarity matching over visual embeddings.
-- Spatial retrieval: *"Where did I leave my keys?"* → *"The last time I saw your keys, they were on the study table."*
-
-### 4. Local OCR & Structured Document Classification
-- Document classifier (Medicine, Receipt/Bill, Food Label, General Document).
-- Structured field extraction (medicine dosage, strength, expiry dates, store receipt total amounts).
-
-### 5. Expiry Intelligence & Notification Scheduler
-- Automated date parsing via NLP/Regex.
-- SQLite persistence + Android local notification warnings (7 days before, 1 day before, expiry day).
-
-### 6. Temporal Change Detection
-- Set difference analysis between Observation A and Observation B ($A \setminus B$, $B \setminus A$, $A \cap B$).
-- Reports added, removed, and persistent objects without unverified physical claims.
-
-### 7. Indoor Hazard Detection & Risk Scoring
-- Hazard risk calculation:
-  $$\text{Risk Score} = f(\text{detection confidence}, \text{position}, \text{object category}, \text{estimated obstruction})$$
-- Cautious spoken warnings for low-lying trip hazards.
-
-### 8. Multi-Step Task Assistance State Machine
-- Guided task execution states: `INITIALIZED` → `SEARCHING` → `OBSERVING` → `FOUND` → `COMPLETED`.
+1. **Confidence-Aware Adaptive Routing (16 Intents)**
+   - Classes: `SCENE_DESCRIPTION`, `OBJECT_IDENTIFICATION`, `DOCUMENT_READING`, `MEDICINE_READING`, `FOOD_LABEL_READING`, `BILL_READING`, `MEMORY_STORE`, `MEMORY_RETRIEVE`, `EXPIRY_QUERY`, `HAZARD_QUERY`, `CHANGE_DETECTION`, `TASK_ASSISTANCE`, `ROUTINE_QUERY`, `GENERAL_QUERY`, `PRIVACY_REQUEST`, `APP_CONTROL`.
+   - Calibrated thresholds (`HIGH >= 0.80`, `MEDIUM >= 0.45`, `LOW < 0.45`) with conversational disambiguation and clarification prompts.
+2. **On-Device & Backend Object Detection + Spatial Reasoning**
+   - `MobileObjectDetector` runs `yolov8n_320.tflite` (`ByteBuffer` I/O, EXIF orientation baking, area-averaged resize, 80 COCO classes, cross-class NMS, and a 65% center-crop second pass when full-frame yields no detections).
+   - 9-region spatial grid descriptions (`upper-left` through `lower-right`), bounding-box proximity cues (`very close`, `within reach`, `further back`), synonym matching, counting (`"How many ...?"`), and path hazard prioritization.
+3. **Ambient Lighting & Color Perception**
+   - Answers `"Is the light on?"`, `"Is it dark?"`, and `"What color is this?"` directly from frame luminance and center-region HSV analysis alongside any detected objects.
+4. **OCR & Document Intelligence**
+   - Weighted classification across Medicine labels, Receipts/Bills, Nutrition/Food Labels, and General Documents, extracting medicine dosage, expiry dates, allergens, and receipt totals.
+5. **Visual Personal Object Memory & Expiry Tracking**
+   - Local SQLite persistence (`LocalDatabaseHelper`) with 64-D luminance/hue/edge/color-grid embeddings, synonym-aware retrieval (`"Where did I keep my keys?"`), voice confirmation for expiry dates, and scheduled local reminders (7 days, 1 day, expiry day).
+6. **Temporal Change Detection & Multi-Step Task Guidance**
+   - Baseline saving/updating and object-level movement comparison, plus guided multi-step find/scan/routine workflows (`"Help me find my phone"`, `"I found it"`).
+7. **Accessibility-First Voice & UI Controls**
+   - Native Android `SpeechRecognizer` bridge, TalkBack semantics, haptic feedback, quick-action chips, manual typed query dialog, and instant speech controls (`"Repeat"`, `"Say that again"`, `"Slower"`, `"Faster"`, `"Stop"`).
 
 ---
 
-## 3. Experimental Evaluation & Benchmark Results
+## 3. Intent Model & Evaluation Metrics
 
-All models were evaluated on an empirical stratified benchmark dataset ($70\%$ Train, $15\%$ Validation, $15\%$ Test) across 16 intent classes.
+Training pipeline in `omnisense3.0/ml/training/train_intent_models.py` on the deduplicated 800-sample, 16-class intent dataset (`omnisense3.0/ml/datasets/intent_dataset.csv`):
 
-| Model Architecture | Accuracy | Macro Precision | Macro Recall | Macro F1-Score | Weighted F1 | Latency (ms/query) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline (Rule-Based)** | 0.5000 | 0.5437 | 0.5625 | 0.5000 | 0.4583 | 0.042 ms |
-| **Model A (TF-IDF + LogReg Local)** | **0.5417** | 0.4167 | **0.5938** | 0.4646 | 0.4458 | **0.041 ms** |
-| **Model B (TF-IDF + Linear SVM)** | **0.5417** | **0.4479** | **0.5938** | **0.4771** | **0.4556** | 0.125 ms |
-
-### System Latency & Resource Profiling
-
-| Component | Average Latency (ms) | Resource Footprint |
-| :--- | :---: | :--- |
-| **Speech-to-Text (Device)** | 150.0 ms | RAM: 142.5 MB |
-| **On-Device Intent ML Inference** | 0.04 ms | CPU Utilization: 18.4% |
-| **Confidence-Aware Router** | 0.01 ms | Storage: < 15 MB |
-| **Object Detection Inference** | 28.5 ms | Network: 0 KB (100% Offline) |
-| **OCR Text Extraction** | 45.2 ms | Offline Ready: Yes |
-| **SQLite Memory Retrieval** | 3.8 ms | |
-| **Native Android TTS Output** | 110.0 ms | |
-| **End-to-End Response Time** | **338.05 ms** | |
+| Metric | Score |
+| :--- | :---: |
+| **Validation Accuracy** | **0.9174** |
+| **Test Accuracy** | **0.9083** |
+| **Macro F1-Score** | **0.9164** |
 
 ---
 
-## 4. Reproducible Experiments Directory
+## 4. Setup, Testing & Deployment
 
-The repository includes a standalone Python research pipeline in `experiments/`:
-
-```text
-experiments/
-├── datasets/
-│   ├── intent_dataset.json
-│   ├── intent_train.json
-│   ├── intent_val.json
-│   └── intent_test.json
-├── intent/
-│   ├── prepare_dataset.py
-│   ├── train_logistic_regression.py
-│   ├── train_svm.py
-│   ├── train_baseline.py
-│   └── evaluate.py
-├── vision/
-│   └── benchmark_models.py
-├── ocr/
-│   └── evaluate_ocr.py
-└── system/
-    └── latency.py
-```
-
-To re-run the research evaluation pipeline:
+### Flutter Mobile App (`omnisense3.0`)
 ```bash
-py experiments/intent/prepare_dataset.py
-py experiments/intent/train_logistic_regression.py
-py experiments/intent/train_svm.py
-py experiments/intent/evaluate.py
+cd omnisense3.0
+flutter pub get
+flutter analyze --no-pub
+flutter test --no-pub
+flutter build apk --release
 ```
 
----
-
-## 5. Android Build & Deployment
-
-### Prerequisites
-- Flutter SDK (≥ 3.4.0)
-- Android Studio with JDK 17 / JBR
-- Android Device (Android 8.0+)
-
-### Build Command
+### Local FastAPI Backend
 ```bash
-flutter build apk --debug --dart-define=OMNISENSE_API_BASE_URL=http://192.168.1.79:8080
+cd omnisense3.0/backend
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
-The compiled APK will be located at [omnisense2.0/app-debug.apk](file:///c:/Users/abdul/OneDrive/Desktop/omnisense2/omnisense2.0/app-debug.apk).
+Or via Docker from the repository root:
+```bash
+docker build -t omnisense-backend .
+docker run -p 8080:8080 omnisense-backend
+```
 
----
-
-## 6. Privacy & Safety Commitments
-1. **100% Local Processing:** No images or queries are ever uploaded to cloud VLMs or external servers.
-2. **Explicit Uncertainty:** The system explicitly reports low confidence rather than fabricating information.
-3. **Data Deletion:** The user can clear all stored SQLite memories and location histories instantly via voice command.
+### Privacy & Safety Commitments
+1. **Local-First Execution:** Works standalone offline on-device or against your self-hosted LAN backend without external cloud VLMs.
+2. **Non-Hallucinating Outputs:** Reports explicit uncertainty or low confidence instead of fabricating unseen objects or text.
+3. **Instant Data Wipe:** Clears stored visual memories and medicine expiry records via voice privacy commands.
