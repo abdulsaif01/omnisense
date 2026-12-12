@@ -36,11 +36,12 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Accept Android SDK Licenses
+      - name: Accept Android SDK Licenses & Install Platform 37.0
         run: |
-          SDK_MANAGER="${ANDROID_SDK_ROOT:-$ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
-          if [ -x "$SDK_MANAGER" ]; then
+          SDK_MANAGER=$(find "${ANDROID_SDK_ROOT:-$ANDROID_HOME}" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)
+          if [ -n "$SDK_MANAGER" ]; then
             yes | "$SDK_MANAGER" --licenses || true
+            yes | "$SDK_MANAGER" --install "platforms;android-37.0" || true
           fi
 
       - name: Install Dependencies

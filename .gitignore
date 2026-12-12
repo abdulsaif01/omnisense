@@ -29,6 +29,8 @@ android/app/debug/
 android/app/profile/
 android/app/release/
 .gradle/
+.kotlin/
+**/.kotlin/
 
 # IDE / OS
 .idea/
