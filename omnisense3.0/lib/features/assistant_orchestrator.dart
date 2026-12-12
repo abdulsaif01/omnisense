@@ -648,6 +648,9 @@ class AssistantOrchestrator {
   }
 
   Future<String> _handleAppControl(String qLower) async {
+    if (qLower.contains('update') || qLower.contains('latest version')) {
+      return 'Checking online for OmniSense app updates.';
+    }
     if (qLower.contains('cancel') || qLower.contains('reset')) {
       _pendingAction = null;
       final res = taskStateMachine.cancelActiveTask();

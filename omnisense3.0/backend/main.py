@@ -97,6 +97,19 @@ def download_apk():
     )
 
 
+@app.get("/version")
+@app.get("/api/v1/app/version")
+def app_version():
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    apk_path = os.path.join(project_root, "build", "app", "outputs", "flutter-apk", "app-release.apk")
+    return {
+        "version": "3.0.0",
+        "apk_available": os.path.exists(apk_path),
+        "apk_url": "/apk",
+        "release_url": "https://github.com/abdulsaif01/omnisense/releases/latest",
+    }
+
+
 @app.get("/health")
 def health_check():
     return {

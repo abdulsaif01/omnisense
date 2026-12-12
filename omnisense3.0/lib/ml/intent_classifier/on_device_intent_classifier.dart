@@ -158,7 +158,7 @@ class OnDeviceIntentClassifier implements IntentClassifier {
 
     // 0. General "how-to / capabilities" and repeat/app-control commands
     if (RegExp(
-      r'^(?:repeat(?: that)?|say that again|what did you say|pardon|come again|stop speaking|stop audio|speak slower|speak faster|slower|faster|volume up|louder)$',
+      r'^(?:repeat(?: that)?|say that again|what did you say|pardon|come again|stop speaking|stop audio|speak slower|speak faster|slower|faster|volume up|louder|check for updates?|update(?: the)? app|is there an? (?:app )?update|latest version)$',
     ).hasMatch(qClean)) {
       rawLabel = 'APP_CONTROL';
       maxProb = max(maxProb, 0.92);

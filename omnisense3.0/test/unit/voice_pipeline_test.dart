@@ -228,8 +228,12 @@ void main() {
         ),
       ),
     );
-    await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 500)));
-    await tester.pump(const Duration(milliseconds: 300));
+    for (int i = 0; i < 100; i++) {
+      await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 20));
+      if (tts.spoken.any((s) => s.contains('ready'))) break;
+    }
+    await tester.pump(const Duration(milliseconds: 100));
 
     Future<void> speakCommand(String utterance) async {
       tts.spoken.clear();
@@ -246,7 +250,12 @@ void main() {
         await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
         await tester.pump(const Duration(milliseconds: 20));
         final recIdx = tts.spoken.lastIndexWhere((s) => s.contains('Your command was recognized'));
-        if (recIdx >= 0 && tts.spoken.length > recIdx + 1) break;
+        if (recIdx >= 0 && tts.spoken.length > recIdx + 1) {
+          final tail = tts.spoken.sublist(recIdx + 1);
+          if (tail.any((s) => !s.contains('mode ready') && !s.contains('OmniSense ready'))) {
+            break;
+          }
+        }
       }
       await tester.pump(const Duration(milliseconds: 100));
     }

@@ -92,7 +92,7 @@ class IntentClassifierService:
 
         # 0. Repeat / speech controls and general "how-to / capabilities" questions
         if re.match(
-            r"^(?:repeat(?: that)?|say that again|what did you say|pardon|come again|stop speaking|stop audio|speak slower|speak faster|slower|faster|volume up|louder)$",
+            r"^(?:repeat(?: that)?|say that again|what did you say|pardon|come again|stop speaking|stop audio|speak slower|speak faster|slower|faster|volume up|louder|check for updates?|update(?: the)? app|is there an? (?:app )?update|latest version)$",
             q_lower,
         ):
             return ("APP_CONTROL", max(prob, 0.92))

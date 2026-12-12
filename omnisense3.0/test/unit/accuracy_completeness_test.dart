@@ -1,5 +1,9 @@
-import 'dart:typed_data';
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:image/image.dart' as img;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:omnisense/core/constants/app_constants.dart';
@@ -17,6 +21,7 @@ import 'package:omnisense/ml/embeddings/mobile_embedding_service.dart';
 import 'package:omnisense/ml/intent_classifier/on_device_intent_classifier.dart';
 import 'package:omnisense/ml/object_detector/object_detector_interface.dart';
 import 'package:omnisense/services/notification_service/notification_service.dart';
+import 'package:omnisense/services/update_service/app_update_service.dart';
 
 Uint8List _encodeTestJpeg(int r, int g, int b, {int w = 64, int h = 64}) {
   final image = img.Image(width: w, height: h);
@@ -331,6 +336,7 @@ void main() {
         'Is there a chair?': 'OBJECT_IDENTIFICATION',
         'What can you do?': 'GENERAL_QUERY',
         'Say that again': 'APP_CONTROL',
+        'Check for updates': 'APP_CONTROL',
       };
 
       for (final entry in cases.entries) {
@@ -350,6 +356,83 @@ void main() {
       final blueReport = ImageQualityChecker.describeLightingAndColors(blueJpg);
       expect(blueReport.dominantColor, equals('blue'));
       expect(blueReport.spokenSummary, contains('blue'));
+    });
+
+    test('AppUpdateService compares versions, detects GitHub & LAN updates, and validates APK header', () async {
+      expect(AppUpdateService.compareVersions('v3.1.0', '3.0.0+3'), greaterThan(0));
+      expect(AppUpdateService.compareVersions('3.0.0', 'v3.0.0'), equals(0));
+      expect(AppUpdateService.compareVersions('2.9.5', '3.0.0'), lessThan(0));
+
+      final mockGithubClient = MockClient((request) async {
+        if (request.url.path.endsWith('/releases/latest')) {
+          return http.Response(
+            json.encode({
+              'tag_name': 'v3.2.0',
+              'body': 'Improved detection',
+              'html_url': 'https://github.com/abdulsaif01/omnisense/releases/tag/v3.2.0',
+              'assets': [
+                {
+                  'name': 'app-release.apk',
+                  'browser_download_url': 'https://example.com/app-release.apk',
+                }
+              ],
+            }),
+            200,
+          );
+        }
+        if (request.url.toString() == 'https://example.com/app-release.apk') {
+          return http.Response.bytes([0x50, 0x4B, 0x03, 0x04, 0x00, 0x00], 200);
+        }
+        return http.Response('Not found', 404);
+      });
+
+      final tempDir = await Directory.systemTemp.createTemp('omnisense_upd_test_');
+      addTearDown(() async {
+        if (await tempDir.exists()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+
+      const updaterChannel = MethodChannel('com.omnisense.omnisense/updater');
+      String? invokedInstallPath;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+        updaterChannel,
+        (call) async {
+          if (call.method == 'getAppVersion') {
+            return {'versionName': '3.0.0', 'versionCode': 3};
+          }
+          if (call.method == 'installApk') {
+            invokedInstallPath = (call.arguments as Map)['path'] as String?;
+            return 'started';
+          }
+          return null;
+        },
+      );
+      addTearDown(() {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(updaterChannel, null);
+      });
+
+      final updater = AppUpdateService(
+        client: mockGithubClient,
+        tempDirProvider: () async => tempDir,
+      );
+      final info = await updater.checkForUpdate();
+      expect(info.hasUpdate, isTrue);
+      expect(info.latestVersion, equals('3.2.0'));
+      expect(info.downloadUrl, equals('https://example.com/app-release.apk'));
+
+      final installRes = await updater.downloadAndInstallUpdate(info);
+      expect(installRes.success, isTrue);
+      expect(invokedInstallPath, isNotNull);
+      expect(await File(invokedInstallPath!).exists(), isTrue);
+
+      // Invalid non-APK response must be rejected cleanly
+      final badClient = MockClient((_) async => http.Response('<html>error</html>', 200));
+      final badUpdater = AppUpdateService(client: badClient, tempDirProvider: () async => tempDir);
+      final badRes = await badUpdater.downloadAndInstallUpdate(info);
+      expect(badRes.success, isFalse);
+      expect(badRes.message, contains('not a valid Android APK'));
     });
   });
 }

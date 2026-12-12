@@ -7,6 +7,9 @@ on:
       - 'v*'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     name: Build Release APK
@@ -15,6 +18,11 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+
+      - name: Install Linux Test Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsqlite3-dev
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -27,6 +35,13 @@ jobs:
         with:
           channel: 'stable'
           cache: true
+
+      - name: Accept Android SDK Licenses
+        run: |
+          SDK_MANAGER="${ANDROID_SDK_ROOT:-$ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDK_MANAGER" ]; then
+            yes | "$SDK_MANAGER" --licenses || true
+          fi
 
       - name: Install Dependencies
         working-directory: omnisense3.0
@@ -51,7 +66,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: omnisense3.0/build/app/outputs/flutter-apk/app-release.apk
-          name: Release ${{ github.ref_name }}
+          name: OmniSense ${{ github.ref_name }}
           draft: false
           prerelease: false
           generate_release_notes: true

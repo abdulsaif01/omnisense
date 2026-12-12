@@ -11,6 +11,7 @@ import '../services/speech_service/speech_service.dart';
 import '../services/tts_service/tts_service.dart';
 import '../services/api_service/api_service.dart';
 import '../services/notification_service/notification_service.dart';
+import '../services/update_service/app_update_service.dart';
 import 'assistant_orchestrator.dart';
 import 'camera/camera_preview_widget.dart';
 import 'tasks/task_state_machine.dart';
@@ -36,6 +37,7 @@ class _MainAssistanceScreenState extends State<MainAssistanceScreen> {
   late final SpeechRecognitionService _speechService;
   late final ApiService _apiService;
   late final NotificationService _notificationService;
+  late final AppUpdateService _updateService;
   late final AssistantOrchestrator _orchestrator;
 
   MicState _micState = MicState.idle;
@@ -49,6 +51,8 @@ class _MainAssistanceScreenState extends State<MainAssistanceScreen> {
   int _listenSessionToken = 0;
   bool _utteranceSubmittedForSession = false;
   ActiveTaskSession? _activeTask;
+  AppUpdateInfo? _availableUpdate;
+  bool _isCheckingUpdate = false;
 
   @override
   void initState() {
@@ -58,6 +62,7 @@ class _MainAssistanceScreenState extends State<MainAssistanceScreen> {
     _speechService = widget.speechService ?? AndroidSpeechRecognitionService();
     _apiService = ApiService();
     _notificationService = NotificationService();
+    _updateService = AppUpdateService();
     _orchestrator = AssistantOrchestrator(
       apiService: _apiService,
       notificationService: _notificationService,
@@ -124,6 +129,7 @@ class _MainAssistanceScreenState extends State<MainAssistanceScreen> {
       });
 
       await AccessibilityUtils.triggerHapticSuccess();
+      unawaited(_checkForUpdatesSilently());
       await _ttsService.speak(
         expiryBanner ?? (conn.isSuccess ? 'OmniSense ready. Tap the microphone and speak.' : 'On-device offline mode ready. Tap the microphone and speak.'),
       );
@@ -549,6 +555,161 @@ class _MainAssistanceScreenState extends State<MainAssistanceScreen> {
     );
   }
 
+  Future<void> _checkForUpdatesSilently() async {
+    try {
+      final info = await _updateService.checkForUpdate(
+        backendBaseUrl: _backendConnected ? _apiService.baseUrl : null,
+      );
+      if (!mounted) return;
+      if (info.hasUpdate) {
+        setState(() {
+          _availableUpdate = info;
+        });
+        await _showUpdateDialog(info);
+      }
+    } catch (_) {
+      // Never disrupt offline startup if network is unavailable.
+    }
+  }
+
+  Future<void> _checkAndPromptForUpdate({bool interactive = true}) async {
+    if (_isCheckingUpdate) return;
+    _isCheckingUpdate = true;
+    if (interactive && mounted) {
+      setState(() => _statusText = 'Checking online for app updates...');
+    }
+    try {
+      final info = await _updateService.checkForUpdate(
+        backendBaseUrl: _backendConnected ? _apiService.baseUrl : null,
+      );
+      if (!mounted) return;
+      setState(() {
+        _availableUpdate = info.hasUpdate ? info : null;
+        _statusText = info.statusMessage;
+      });
+      if (info.hasUpdate) {
+        await _ttsService.speak(info.statusMessage);
+        if (mounted) {
+          await _showUpdateDialog(info);
+        }
+      } else if (interactive) {
+        await _ttsService.speak(info.statusMessage);
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(info.statusMessage)),
+          );
+        }
+      }
+    } finally {
+      _isCheckingUpdate = false;
+    }
+  }
+
+  Future<void> _showUpdateDialog(AppUpdateInfo info) async {
+    double progress = 0.0;
+    bool isDownloading = false;
+    String? feedbackMsg;
+
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogCtx) {
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) {
+            return AlertDialog(
+              backgroundColor: const Color(0xFF1A1A1A),
+              title: Text(
+                'Update v${info.latestVersion} Available',
+                style: const TextStyle(color: Color(0xFF00E676), fontWeight: FontWeight.bold),
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Installed: v${info.currentVersion}\nAvailable: v${info.latestVersion}',
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
+                  ),
+                  if (info.releaseNotes.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      info.releaseNotes.length > 260
+                          ? '${info.releaseNotes.substring(0, 260)}...'
+                          : info.releaseNotes,
+                      style: const TextStyle(color: Colors.white60, fontSize: 13),
+                    ),
+                  ],
+                  if (isDownloading) ...[
+                    const SizedBox(height: 14),
+                    LinearProgressIndicator(
+                      value: progress > 0 ? progress : null,
+                      color: const Color(0xFF00E676),
+                      backgroundColor: Colors.white24,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      progress > 0
+                          ? 'Downloading update: ${(progress * 100).round()}%'
+                          : 'Downloading update...',
+                      style: const TextStyle(color: Colors.cyanAccent, fontSize: 13),
+                    ),
+                  ],
+                  if (feedbackMsg != null) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      feedbackMsg!,
+                      style: const TextStyle(color: Colors.amberAccent, fontSize: 13),
+                    ),
+                  ],
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: isDownloading ? null : () => Navigator.pop(dialogCtx),
+                  child: const Text('Later', style: TextStyle(color: Colors.white60)),
+                ),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF00E676)),
+                  onPressed: isDownloading
+                      ? null
+                      : () async {
+                          setDialogState(() {
+                            isDownloading = true;
+                            progress = 0.0;
+                            feedbackMsg = null;
+                          });
+                          final res = await _updateService.downloadAndInstallUpdate(
+                            info,
+                            onProgress: (p) {
+                              if (ctx.mounted) {
+                                setDialogState(() => progress = p);
+                              }
+                            },
+                          );
+                          if (ctx.mounted) {
+                            setDialogState(() {
+                              isDownloading = false;
+                              feedbackMsg = res.message;
+                            });
+                          }
+                          await _ttsService.speak(res.message);
+                          if (res.success && dialogCtx.mounted) {
+                            Navigator.pop(dialogCtx);
+                          }
+                        },
+                  child: const Text(
+                    'Download & Install',
+                    style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
   Future<void> _processUserVoiceQuery() async {
     _speechTimer?.cancel();
     if (_isProcessing) return;
@@ -640,6 +801,13 @@ class _MainAssistanceScreenState extends State<MainAssistanceScreen> {
       }
       await _ttsService.speak(responseText);
 
+      if (mounted &&
+          dispatchResult.intent == 'APP_CONTROL' &&
+          (submittedQuery.toLowerCase().contains('update') ||
+              submittedQuery.toLowerCase().contains('latest version'))) {
+        unawaited(_checkAndPromptForUpdate(interactive: true));
+      }
+
       if (mounted) {
         setState(() {
           _micState = MicState.idle;
@@ -719,6 +887,17 @@ class _MainAssistanceScreenState extends State<MainAssistanceScreen> {
             icon: const Icon(Icons.keyboard, size: 24),
             tooltip: 'Type Query',
             onPressed: _showTextInputDialog,
+          ),
+          IconButton(
+            icon: Icon(
+              Icons.system_update,
+              size: 24,
+              color: _availableUpdate != null ? const Color(0xFF00E676) : null,
+            ),
+            tooltip: _availableUpdate != null
+                ? 'Update v${_availableUpdate!.latestVersion} Available'
+                : 'Check for App Update',
+            onPressed: () => _checkAndPromptForUpdate(interactive: true),
           ),
           IconButton(
             icon: const Icon(Icons.refresh, size: 24),
